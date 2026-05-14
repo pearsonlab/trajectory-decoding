@@ -8,6 +8,7 @@ from torch.utils.data import ConcatDataset, DataLoader
 
 from .data import TrajectoryDataset, collate_fn, load_basic_motions
 from .model import SequenceAutoencoder, masked_mse_loss
+from .utils import get_device
 
 
 def train(
@@ -21,8 +22,7 @@ def train(
     ckpt_dir: str = "checkpoints",
     device: str | None = None,
 ) -> SequenceAutoencoder:
-    device_str = device or ("mps" if torch.backends.mps.is_available() else "cpu")
-    dev = torch.device(device_str)
+    dev = get_device(device)
     print(f"Using device: {dev}")
 
     X_train, y_train, X_test, y_test = load_basic_motions(data_dir)

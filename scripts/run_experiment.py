@@ -18,6 +18,7 @@ from src.data import CLASSES, TrajectoryDataset, collate_fn, load_basic_motions
 from src.model import SequenceAutoencoder
 from src.train_ae import train as train_autoencoder
 from src.train_clf import _extract_embeddings, train_linear, train_svm
+from src.utils import get_device
 
 
 def plot_reconstructions(model: SequenceAutoencoder, X: np.ndarray, y: np.ndarray, device, save_path="reconstructions.png"):
@@ -88,8 +89,8 @@ def main():
                         help="Load existing autoencoder checkpoint instead of retraining")
     args = parser.parse_args()
 
-    device_str = args.device or ("mps" if torch.backends.mps.is_available() else "cpu")
-    device = torch.device(device_str)
+    device = get_device(args.device)
+    device_str = str(device)
     print(f"Device: {device}")
 
     common = dict(

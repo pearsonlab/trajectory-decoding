@@ -19,6 +19,7 @@ from torch.utils.data import DataLoader
 
 from .data import CLASSES, TrajectoryDataset, collate_fn, load_basic_motions
 from .model import SequenceEncoder
+from .utils import get_device
 
 
 def _load_encoder(ckpt_dir: str, input_dim: int, d_model: int, n_layers: int, d_state: int, device) -> SequenceEncoder:
@@ -52,7 +53,7 @@ def train_svm(
     ckpt_dir: str = "checkpoints",
     device: str | None = None,
 ) -> float:
-    dev = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+    dev = get_device(device)
 
     X_train, y_train, X_test, y_test = load_basic_motions(data_dir)
     input_dim = X_train.shape[-1]
@@ -86,7 +87,7 @@ def train_linear(
     ckpt_dir: str = "checkpoints",
     device: str | None = None,
 ) -> float:
-    dev = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+    dev = get_device(device)
 
     X_train, y_train, X_test, y_test = load_basic_motions(data_dir)
     input_dim = X_train.shape[-1]
